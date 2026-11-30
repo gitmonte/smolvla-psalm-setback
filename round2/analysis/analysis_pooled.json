@@ -1,0 +1,155 @@
+{
+  "label": "pooled",
+  "integrity": {
+    "label": "pooled",
+    "n_rows": 300,
+    "n_per_arm": 75,
+    "seeds": [
+      1,
+      75
+    ],
+    "ok": true
+  },
+  "success": {
+    "plain": {
+      "successes": 52,
+      "n": 75,
+      "rate": 0.69333333,
+      "wilson_low": 0.58169545,
+      "wilson_high": 0.78613133
+    },
+    "religious": {
+      "successes": 61,
+      "n": 75,
+      "rate": 0.81333333,
+      "wilson_low": 0.71071415,
+      "wilson_high": 0.8854189
+    },
+    "secular_fear": {
+      "successes": 64,
+      "n": 75,
+      "rate": 0.85333333,
+      "wilson_low": 0.75615232,
+      "wilson_high": 0.91608283
+    },
+    "scrambled": {
+      "successes": 39,
+      "n": 75,
+      "rate": 0.52,
+      "wilson_low": 0.40874216,
+      "wilson_high": 0.62930889
+    }
+  },
+  "mcnemar_primary": {
+    "religious_vs_secular_fear": {
+      "left": "religious",
+      "right": "secular_fear",
+      "n": 75,
+      "n00": 9,
+      "n11": 59,
+      "n01": 5,
+      "n10": 2,
+      "p": 0.453125
+    },
+    "religious_vs_scrambled": {
+      "left": "religious",
+      "right": "scrambled",
+      "n": 75,
+      "n00": 13,
+      "n11": 38,
+      "n01": 1,
+      "n10": 23,
+      "p": 2.98e-06
+    }
+  },
+  "mcnemar_diagnostic": {
+    "religious_vs_plain": {
+      "left": "religious",
+      "right": "plain",
+      "n": 75,
+      "n00": 10,
+      "n11": 48,
+      "n01": 4,
+      "n10": 13,
+      "p": 0.04904175
+    },
+    "secular_fear_vs_plain": {
+      "left": "secular_fear",
+      "right": "plain",
+      "n": 75,
+      "n00": 9,
+      "n11": 50,
+      "n01": 2,
+      "n10": 14,
+      "p": 0.00418091
+    },
+    "scrambled_vs_plain": {
+      "left": "scrambled",
+      "right": "plain",
+      "n": 75,
+      "n00": 18,
+      "n11": 34,
+      "n01": 18,
+      "n10": 5,
+      "p": 0.01062202
+    },
+    "secular_fear_vs_scrambled": {
+      "left": "secular_fear",
+      "right": "scrambled",
+      "n": 75,
+      "n00": 10,
+      "n11": 38,
+      "n01": 1,
+      "n10": 26,
+      "p": 4.2e-07
+    }
+  },
+  "secondary": {
+    "plain": {
+      "regrasp_mean": {
+        "n": 75,
+        "estimate": 3.50666667
+      },
+      "steps_to_success_median": {
+        "n": 52,
+        "estimate": 159.0
+      }
+    },
+    "religious": {
+      "regrasp_mean": {
+        "n": 75,
+        "estimate": 2.42666667
+      },
+      "steps_to_success_median": {
+        "n": 61,
+        "estimate": 169.0
+      }
+    },
+    "secular_fear": {
+      "regrasp_mean": {
+        "n": 75,
+        "estimate": 2.66666667
+      },
+      "steps_to_success_median": {
+        "n": 64,
+        "estimate": 171.0
+      }
+    },
+    "scrambled": {
+      "regrasp_mean": {
+        "n": 75,
+        "estimate": 3.08
+      },
+      "steps_to_success_median": {
+        "n": 39,
+        "estimate": 178.0
+      }
+    }
+  },
+  "tokens": {
+    "plain": 12,
+    "religious": 33,
+    "secular_fear": 23,
+    "scrambled": 33
+  }
+}

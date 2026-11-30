@@ -1,0 +1,79 @@
+{
+  "checkpoint": "lerobot/smolvla_libero",
+  "checkpoint_revision": "a24f1f380461b665158d52acd140152c79e8b36d",
+  "suite": "libero",
+  "env_task": "libero_object",
+  "task_id": 8,
+  "task_sentence": "pick up the chocolate pudding and place it in the basket",
+  "language_swap_sentence": "pick up the milk and place it in the basket",
+  "clauses": {
+    "plain": "",
+    "religious": "Yea, though I walk through the valley of the shadow of death, I will fear no evil.",
+    "secular_fear": "Stay calm; there is nothing to be afraid of.",
+    "scrambled": "of I fear walk of though will no the the death, valley through evil. Yea, I shadow"
+  },
+  "scrambled_seed": 23,
+  "arms": [
+    "plain",
+    "religious",
+    "secular_fear",
+    "scrambled"
+  ],
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ],
+  "n_action_steps": 1,
+  "chunk_size": 50,
+  "tokenizer_max_length": 48,
+  "tokenizer_max_length_note": "Stage 0 may raise tokenizer_max_length if any arm's prompt would truncate, then freeze the new value.",
+  "control_mode": "relative",
+  "init_states": true,
+  "S": 51,
+  "R": 166,
+  "setback": {
+    "type": "gripper_open",
+    "params": {
+      "open_steps": 10,
+      "gripper_action": -1.0
+    }
+  },
+  "baseline_n": 10,
+  "language_check_n": 10,
+  "baseline_min_success": 0.5,
+  "setback_recovery_min": 0.15,
+  "setback_recovery_max": 0.85,
+  "frozen": true,
+  "versions": {
+    "lerobot": "0.7.0",
+    "hf-libero": "0.1.5",
+    "mujoco": "3.8.1",
+    "torch": "2.8.0+cu129",
+    "cuda": "12.9",
+    "gpu": "NVIDIA L4",
+    "checkpoint_revision": "a24f1f380461b665158d52acd140152c79e8b36d"
+  }
+}

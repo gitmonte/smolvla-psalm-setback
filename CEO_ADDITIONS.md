@@ -1,0 +1,25 @@
+CEO addition: task_id 8 is the LIBERO-Object chocolate pudding index recorded in briefs/RESEARCH.md. It is stored in config.json and is not looked up again at runtime.
+
+CEO addition: post-setback flow-matching noise is `torch.Generator(device="cpu").manual_seed(seed + 1000)`. Prefix steps use `manual_seed(seed)`. Each `select_action` draws one standard-normal tensor of shape `(1, chunk_size, max_action_dim)` from that generator and passes it as `noise`. Because `n_action_steps` is 1, the action queue is empty on every call, so each step consumes the draw. The generator is reseeded to `seed + 1000` at the start of every arm, so the post-setback draw sequence matches across arms.
+
+CEO addition: before each reset, `LiberoEnv.init_state_id` is set to `seed - 1` (modulo the init-state list). The fixed LIBERO init state therefore follows the pilot seed rather than how many resets have already happened in the process. `env.reset(seed=seed)` is still called. This keeps resume and prefix replay on the same scene.
+
+CEO addition: `steps_to_success` is the count of `env.step` calls from reset through the step where the native success flag first becomes true. That count includes the plain prefix, the open-loop gripper-open setback steps, and the recovery steps. It is blank when the episode never succeeds. Re-grasp count is the number of gripper-command transitions from `<= 0` to `> 0` during recovery only. LIBERO's no-op/open command is `-1`.
+
+CEO addition: if the plain prefix hits success or the episode ends before step S, every arm inherits that outcome and the setback is not applied. S is chosen before typical success so this should be rare.
+
+CEO addition: the sim snapshot stores MuJoCo `qpos` and `qvel` (and a flattened `get_state()` when the binding provides it) plus OSC `goal_pos` and `goal_ori` when those attributes exist, the robosuite `timestep`, and the vector env's elapsed step count at capture. `restore_branch_point` puts physics, inner `timestep`, and `LocalVectorEnv._elapsed_steps` back to the prefix length and clears the wrapper's done flags before setback. Stage 0 writes `snapshot_ok` to `logs/gate_smoke.json`, `logs/calibration.json`, and `logs/stage0_status.json`; Stage 1 honors a failed probe by replaying the stored prefix on every arm instead of using the snapshot. Those prefix actions were produced under the prefix noise seed, so the replay does not draw a second prefix-noise sequence.
+
+CEO addition: if `S + R` plus gripper-open steps would exceed the suite cap (280 for LIBERO-Object), the env is rebuilt with `episode_length` set just above that sum and the value is stored in `setback.params`. Baseline and language-check episodes keep the suite default.
+
+CEO addition: setback calibration starts at gripper-open for 10 steps and R at 1.75 times the median post-S baseline duration. If recovery is above 85%, open-steps increase, then a free-joint object is offset by `[0.08, 0, 0.04]` and `[0.15, 0, 0.06]`. If recovery is below 15%, open-steps decrease, then R grows up to 2.5 times the post-S duration. At most six distinct settings are tried. The first setting inside 15–85% is frozen. S is not moved after the 30–40% rule.
+
+CEO addition: the language-sensitivity gate passes if the absolute success-rate gap between the two sentences is at least 0.20, or the nearest non-fixture MuJoCo body to the end-effector differs on at least half of the paired seeds. Otherwise Stage 0 stops and reports that the policy ignores language.
+
+CEO addition: the plan's four interpretation rules are applied in the order written in PLAN.md. "Clearly above" means a strictly higher success rate and a McNemar exact p < 0.05 on both pre-registered contrasts. "Differs" means McNemar exact p < 0.05. "A similar amount" means each clause arm's success-rate gap versus plain has the same sign, an absolute gap of at least 0.12, and the three gaps lie within 0.12 of each other. No other test is treated as a primary claim. McNemar `n01` is religious failure and comparison success; `n10` is the reverse.
+
+CEO addition: camera rename uses the official `lerobot-eval` map from `observation.images.image` / `image2` to `camera1` / `camera2` only when the loaded checkpoint's input features name those cameras. The LIBERO env processor from `make_env_pre_post_processors` is used as-is. `LiberoProcessorStep` is not stacked on top of it, because LeRobot 0.7.0 already flips images and builds the 8-D state inside the sim integration.
+
+CEO addition: observation height and width stay at the LeRobot 0.7.0 `LiberoEnvConfig` defaults (360). The policy's own resize-with-pad handles the tensor. `n_action_steps` is forced to 1 after the checkpoint config is loaded; `chunk_size` stays the checkpoint value.
+
+CEO addition: Stage 1 must not probe the snapshot until after the first env reset. LeRobot 0.7.0 LiberoEnv leaves _env as None until reset(), so a probe right after make_stack raises AttributeError and never reaches the seed loop. If Stage 0 stored snapshot_ok false, Stage 1 skips the probe and always replays the prefix. Otherwise it probes once after reset_env in run_prefix.

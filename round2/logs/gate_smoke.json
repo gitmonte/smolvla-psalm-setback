@@ -1,0 +1,8 @@
+{
+  "forward_action_norm": 1.01442075,
+  "success": true,
+  "steps_to_success": 150,
+  "video": "videos/smoke.mp4",
+  "snapshot": "roundtrip matched qpos",
+  "snapshot_ok": true
+}

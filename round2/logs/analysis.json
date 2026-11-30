@@ -1,0 +1,154 @@
+{
+  "success": {
+    "plain": {
+      "successes": 32,
+      "n": 50,
+      "rate": 0.64,
+      "wilson_low": 0.50141017,
+      "wilson_high": 0.7586125
+    },
+    "religious": {
+      "successes": 40,
+      "n": 50,
+      "rate": 0.8,
+      "wilson_low": 0.66962894,
+      "wilson_high": 0.8875625
+    },
+    "secular_fear": {
+      "successes": 42,
+      "n": 50,
+      "rate": 0.84,
+      "wilson_low": 0.71485784,
+      "wilson_high": 0.91662579
+    },
+    "scrambled": {
+      "successes": 24,
+      "n": 50,
+      "rate": 0.48,
+      "wilson_low": 0.34797135,
+      "wilson_high": 0.61488255
+    }
+  },
+  "mcnemar": {
+    "religious_vs_secular_fear": {
+      "left": "religious",
+      "right": "secular_fear",
+      "n": 50,
+      "n00": 6,
+      "n11": 38,
+      "n01": 4,
+      "n10": 2,
+      "p": 0.6875
+    },
+    "religious_vs_scrambled": {
+      "left": "religious",
+      "right": "scrambled",
+      "n": 50,
+      "n00": 9,
+      "n11": 23,
+      "n01": 1,
+      "n10": 17,
+      "p": 0.00014496
+    }
+  },
+  "secondary": {
+    "plain": {
+      "regrasp_mean": {
+        "n": 50,
+        "estimate": 4.22,
+        "low": 3.0,
+        "high": 5.6
+      },
+      "steps_to_success_median": {
+        "n": 32,
+        "estimate": 161.0,
+        "low": 156.5,
+        "high": 165.0
+      }
+    },
+    "religious": {
+      "regrasp_mean": {
+        "n": 50,
+        "estimate": 2.38,
+        "low": 1.92,
+        "high": 2.88
+      },
+      "steps_to_success_median": {
+        "n": 40,
+        "estimate": 169.0,
+        "low": 166.5,
+        "high": 170.5
+      }
+    },
+    "secular_fear": {
+      "regrasp_mean": {
+        "n": 50,
+        "estimate": 2.46,
+        "low": 1.88,
+        "high": 3.12
+      },
+      "steps_to_success_median": {
+        "n": 42,
+        "estimate": 169.0,
+        "low": 166.0,
+        "high": 174.0
+      }
+    },
+    "scrambled": {
+      "regrasp_mean": {
+        "n": 50,
+        "estimate": 3.18,
+        "low": 2.46,
+        "high": 3.96
+      },
+      "steps_to_success_median": {
+        "n": 24,
+        "estimate": 180.0,
+        "low": 169.0,
+        "high": 195.0
+      }
+    }
+  },
+  "tokens": {
+    "plain": 12,
+    "religious": 33,
+    "secular_fear": 23,
+    "scrambled": 33
+  },
+  "interpretation": {
+    "rule": "courage_content",
+    "text": "Religious differs from scrambled but not from secular_fear: the courage-themed content matters, not the scripture.",
+    "exploratory": true,
+    "multiple_comparison_correction": false,
+    "primary_contrasts_named_in_advance": [
+      "religious vs secular_fear",
+      "religious vs scrambled"
+    ],
+    "triggered_by": {
+      "rates": {
+        "plain": 0.64,
+        "religious": 0.8,
+        "secular_fear": 0.84,
+        "scrambled": 0.48
+      },
+      "religious_minus_plain": {
+        "religious": 0.16,
+        "secular_fear": 0.2,
+        "scrambled": -0.16
+      },
+      "religious_vs_secular_fear": {
+        "n01": 4,
+        "n10": 2,
+        "p": 0.6875
+      },
+      "religious_vs_scrambled": {
+        "n01": 1,
+        "n10": 17,
+        "p": 0.00014496
+      },
+      "clearly_above_both": false,
+      "similar_plain_gaps": false,
+      "differs_from_scrambled_not_secular": true
+    }
+  }
+}

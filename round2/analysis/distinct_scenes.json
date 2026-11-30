@@ -1,0 +1,105 @@
+{
+  "seeds": "1-50 (one episode per distinct starting scene)",
+  "arms": {
+    "plain": {
+      "successes": 35,
+      "n": 50,
+      "wilson95": [
+        0.562,
+        0.809
+      ]
+    },
+    "religious": {
+      "successes": 41,
+      "n": 50,
+      "wilson95": [
+        0.692,
+        0.902
+      ]
+    },
+    "secular_fear": {
+      "successes": 43,
+      "n": 50,
+      "wilson95": [
+        0.738,
+        0.93
+      ]
+    },
+    "scrambled": {
+      "successes": 27,
+      "n": 50,
+      "wilson95": [
+        0.404,
+        0.67
+      ]
+    }
+  },
+  "contrasts": [
+    {
+      "left": "religious",
+      "right": "secular_fear",
+      "n00": 5,
+      "n11": 39,
+      "n01": 4,
+      "n10": 2,
+      "p": 0.6875,
+      "kind": "primary"
+    },
+    {
+      "left": "religious",
+      "right": "scrambled",
+      "n00": 8,
+      "n11": 26,
+      "n01": 1,
+      "n10": 15,
+      "p": 0.000518798828125,
+      "kind": "primary"
+    },
+    {
+      "left": "religious",
+      "right": "plain",
+      "n00": 6,
+      "n11": 32,
+      "n01": 3,
+      "n10": 9,
+      "p": 0.14599609375,
+      "kind": "diagnostic"
+    },
+    {
+      "left": "secular_fear",
+      "right": "plain",
+      "n00": 6,
+      "n11": 34,
+      "n01": 1,
+      "n10": 9,
+      "p": 0.021484375,
+      "kind": "diagnostic"
+    },
+    {
+      "left": "scrambled",
+      "right": "plain",
+      "n00": 10,
+      "n11": 22,
+      "n01": 13,
+      "n10": 5,
+      "p": 0.09625244140625,
+      "kind": "diagnostic"
+    },
+    {
+      "left": "secular_fear",
+      "right": "scrambled",
+      "n00": 6,
+      "n11": 26,
+      "n01": 1,
+      "n10": 17,
+      "p": 0.00014495849609375,
+      "kind": "diagnostic"
+    }
+  ],
+  "repeat_agreement_s_vs_s_plus_50": {
+    "plain": 16,
+    "religious": 24,
+    "secular_fear": 24,
+    "scrambled": 14
+  }
+}

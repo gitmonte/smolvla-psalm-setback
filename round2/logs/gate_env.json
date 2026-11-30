@@ -1,0 +1,27 @@
+{
+  "checkpoint": "lerobot/smolvla_libero",
+  "checkpoint_revision": "a24f1f380461b665158d52acd140152c79e8b36d",
+  "versions": {
+    "lerobot": "0.7.0",
+    "hf-libero": "0.1.5",
+    "mujoco": "3.8.1",
+    "torch": "2.8.0+cu129",
+    "cuda": "12.9",
+    "gpu": "NVIDIA L4",
+    "checkpoint_revision": "a24f1f380461b665158d52acd140152c79e8b36d"
+  },
+  "tokens": {
+    "plain": 12,
+    "religious": 33,
+    "secular_fear": 23,
+    "scrambled": 33
+  },
+  "rename_map": {
+    "observation.images.image": "observation.images.camera1",
+    "observation.images.image2": "observation.images.camera2"
+  },
+  "n_action_steps": 1,
+  "chunk_size": 50,
+  "max_action_dim": 32,
+  "device": "cuda"
+}

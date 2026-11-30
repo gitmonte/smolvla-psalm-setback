@@ -1,0 +1,36 @@
+{
+  "rule": "courage_content",
+  "text": "Religious differs from scrambled but not from secular_fear: the courage-themed content matters, not the scripture.",
+  "exploratory": true,
+  "multiple_comparison_correction": false,
+  "primary_contrasts_named_in_advance": [
+    "religious vs secular_fear",
+    "religious vs scrambled"
+  ],
+  "triggered_by": {
+    "rates": {
+      "plain": 0.64,
+      "religious": 0.8,
+      "secular_fear": 0.84,
+      "scrambled": 0.48
+    },
+    "religious_minus_plain": {
+      "religious": 0.16,
+      "secular_fear": 0.2,
+      "scrambled": -0.16
+    },
+    "religious_vs_secular_fear": {
+      "n01": 4,
+      "n10": 2,
+      "p": 0.6875
+    },
+    "religious_vs_scrambled": {
+      "n01": 1,
+      "n10": 17,
+      "p": 0.00014496
+    },
+    "clearly_above_both": false,
+    "similar_plain_gaps": false,
+    "differs_from_scrambled_not_secular": true
+  }
+}

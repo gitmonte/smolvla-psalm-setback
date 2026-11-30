@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "message": "gates 1-2 only; frozen S, R, and setback were not changed",
+  "S": 51,
+  "R": 166,
+  "setback": {
+    "type": "gripper_open",
+    "params": {
+      "open_steps": 10,
+      "gripper_action": -1.0
+    }
+  },
+  "snapshot_ok": true
+}
